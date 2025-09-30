@@ -9,7 +9,11 @@ export class CreateOptionRepository {
 
     async create(data: CreateOptionDto) {
         const option = await this.prisma.option.create({
-            data,
+            data: {
+                name: data.name, 
+                description: data.description,
+                scenario: { connect: { id: data.scenarioId }, }
+            }
         });
         return option;
     }
